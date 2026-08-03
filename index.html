@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shift & HR Management Tracker</title>
+  <title>Shift & Salary Tracker</title>
   <style>
     :root {
       --primary-blue: #0284c7;
@@ -39,7 +39,14 @@
       max-width: 600px;
     }
 
-    /* Top Header Profile Banner */
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
     .profile-banner {
       background: var(--primary-gradient);
       color: white;
@@ -65,7 +72,7 @@
       border: 2px solid white;
       background: #e0f2fe;
       display: flex;
-      align-items: justify;
+      align-items: center;
       justify-content: center;
       font-size: 24px;
       font-weight: bold;
@@ -89,89 +96,88 @@
       opacity: 0.9;
     }
 
-    /* Icon Grid Navigation */
-    .quick-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      background: var(--card-bg);
-      padding: 20px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    .action-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .icon-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      color: white;
-    }
-
-    .action-item label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    /* Main Card Form */
-    .card {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Tab Switcher for Clock In/Out */
-    .tab-group {
-      display: flex;
-      background: #f1f5f9;
-      padding: 4px;
+    .badge-role {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 2px 8px;
       border-radius: 12px;
-      margin-bottom: 20px;
+      font-size: 0.75rem;
+      margin-top: 4px;
     }
 
-    .tab-btn {
-      flex: 1;
-      padding: 10px;
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .role-card {
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .role-card:hover {
+      border-color: var(--primary-blue);
+      background: #f0f9ff;
+    }
+
+    .role-card.selected {
+      border-color: var(--primary-blue);
+      background: #e0f2fe;
+    }
+
+    .role-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .btn-clock {
+      width: 100%;
+      background: var(--accent-gradient);
+      color: white;
       border: none;
-      background: transparent;
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-radius: 8px;
+      padding: 14px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      margin-top: 12px;
+    }
+
+    .btn-logout {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
-    .tab-btn.active {
-      background: var(--primary-blue);
-      color: white;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.85rem;
     }
 
-    /* Input Fields */
+    .rate-table th, .rate-table td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    .rate-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
     .input-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -199,31 +205,6 @@
       outline: none;
     }
 
-    /* Action Buttons */
-    .btn-clock {
-      width: 100%;
-      background: var(--accent-gradient);
-      color: white;
-      border: none;
-      padding: 14px;
-      border-radius: 30px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
-    }
-
-    .btn-logout {
-      background: rgba(255,255,255,0.2);
-      color: white;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    /* Shift History Table */
     .history-list {
       display: flex;
       flex-direction: column;
@@ -239,11 +220,6 @@
       border-radius: 12px;
     }
 
-    .badge-earned {
-      color: var(--green-status);
-      font-weight: 700;
-    }
-
     .hidden {
       display: none !important;
     }
@@ -256,56 +232,65 @@
     <!-- Auth Section -->
     <div id="auth-section" class="card" style="text-align: center; margin-top: 60px;">
       <h2 style="margin-bottom: 8px;">Shift & Salary Portal</h2>
-      <p style="color: var(--text-muted); margin-bottom: 20px;">Sign in to log hours and manage team presence.</p>
+      <p style="color: var(--text-muted); margin-bottom: 20px;">Sign in to log hours and view pay structure.</p>
       <button id="login-btn" class="btn-clock" style="background: var(--primary-gradient);">🔑 Sign in with Google</button>
+    </div>
+
+    <!-- Role Selection Modal / Screen -->
+    <div id="role-selection-section" class="card hidden" style="text-align: center; margin-top: 40px;">
+      <h2>Select Your Job Role</h2>
+      <p style="color: var(--text-muted); margin-top: 6px;">Choose your role to load custom shift and salary rates.</p>
+      
+      <div class="role-grid">
+        <div class="role-card" id="role-cashier">
+          <div class="role-icon">💵</div>
+          <h3>Cashier</h3>
+        </div>
+        <div class="role-card" id="role-manager">
+          <div class="role-icon">👔</div>
+          <h3>Manager</h3>
+        </div>
+      </div>
+      <button id="confirm-role-btn" class="btn-clock" style="background: var(--primary-gradient); display: none;">Confirm Role</button>
     </div>
 
     <!-- Main Dashboard Section -->
     <div id="dashboard-section" class="hidden">
       
-      <!-- Top Profile Banner -->
+      <!-- Profile Header -->
       <div class="profile-banner">
         <div class="profile-info">
           <div class="avatar" id="user-avatar">?</div>
           <div class="user-details">
             <h2 id="user-name">User Name</h2>
             <p id="user-email">user@email.com</p>
+            <span class="badge-role" id="user-role-badge">Cashier</span>
           </div>
         </div>
         <button id="logout-btn" class="btn-logout">Log Out</button>
       </div>
 
-      <!-- Quick Action Icons -->
-      <div class="quick-actions">
-        <div class="action-item">
-          <div class="icon-circle" style="background: #ef4444;">📥</div>
-          <label>Inbox</label>
-        </div>
-        <div class="action-item">
-          <div class="icon-circle" style="background: #f59e0b;">📅</div>
-          <label>Leave</label>
-        </div>
-        <div class="action-item">
-          <div class="icon-circle" style="background: #0284c7;">⏰</div>
-          <label>Time Clock</label>
-        </div>
-        <div class="action-item">
-          <div class="icon-circle" style="background: #f97316;">👥</div>
-          <label>People</label>
-        </div>
+      <!-- Shift & Salary Rate Sheet -->
+      <div class="card">
+        <h3 style="margin-bottom: 8px;">📋 Your Shift & Rate Structure</h3>
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>Shift Type</th>
+              <th>Hours</th>
+              <th>Weekday</th>
+              <th>Saturday (+50%)</th>
+            </tr>
+          </thead>
+          <tbody id="rate-sheet-body">
+            <!-- Dynamically populated based on selected role -->
+          </tbody>
+        </table>
       </div>
 
       <!-- Shift Logger Card -->
       <div class="card">
-        <div class="card-title">
-          <span>⏰ Shift Time Clock</span>
-        </div>
-
-        <div class="tab-group">
-          <button class="tab-btn active">IN</button>
-          <button class="tab-btn">OUT</button>
-          <button class="tab-btn">OTHER</button>
-        </div>
+        <h3 style="margin-bottom: 16px;">⏰ Clock In / Log Shift</h3>
 
         <form id="shift-form">
           <div class="input-grid">
@@ -314,28 +299,26 @@
               <input type="date" id="shift-date" required>
             </div>
             <div class="input-field">
-              <label>Hourly Rate ($)</label>
-              <input type="number" id="hourly-rate" step="0.01" placeholder="15.00" required>
-            </div>
-            <div class="input-field">
-              <label>Start Time</label>
-              <input type="time" id="start-time" required>
-            </div>
-            <div class="input-field">
-              <label>End Time</label>
-              <input type="time" id="end-time" required>
+              <label>Select Shift</label>
+              <select id="shift-type" required>
+                <option value="D">Day Shift (D)</option>
+                <option value="E">Evening Shift (E)</option>
+                <option value="M">Mega Shift (M)</option>
+                <option value="DE">Double Shift (D + E)</option>
+                <option value="DM">Full Day Double (D + M)</option>
+              </select>
             </div>
           </div>
 
-          <button type="submit" class="btn-clock">⏰ CLOCK IN / LOG SHIFT</button>
+          <button type="submit" class="btn-clock">⏰ LOG SHIFT</button>
         </form>
       </div>
 
       <!-- Recent Logged Shifts -->
       <div class="card">
-        <div class="card-title">
-          <span>Recent Activity</span>
-          <span id="stat-earnings" style="color: var(--green-status); font-size: 1rem;">$0.00</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3>Recent Activity</h3>
+          <span id="stat-earnings" style="color: var(--green-status); font-weight: bold;">0 LKR</span>
         </div>
         <div id="history-list" class="history-list">
           <!-- Dynamically populated -->
@@ -349,7 +332,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getFirestore, collection, addDoc, deleteDoc, doc, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, query, where, onSnapshot, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyA93AnibNs8iaNwYuy1tJglGXXqeY6p2oo",
@@ -365,24 +348,67 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
+    // DOM Elements
     const authSection = document.getElementById("auth-section");
+    const roleSelectionSection = document.getElementById("role-selection-section");
     const dashboardSection = document.getElementById("dashboard-section");
     const loginBtn = document.getElementById("login-btn");
     const logoutBtn = document.getElementById("logout-btn");
     const userNameSpan = document.getElementById("user-name");
     const userEmailSpan = document.getElementById("user-email");
     const userAvatar = document.getElementById("user-avatar");
+    const userRoleBadge = document.getElementById("user-role-badge");
+    const rateSheetBody = document.getElementById("rate-sheet-body");
+    const roleCashier = document.getElementById("role-cashier");
+    const roleManager = document.getElementById("role-manager");
+    const confirmRoleBtn = document.getElementById("confirm-role-btn");
     const shiftForm = document.getElementById("shift-form");
     const historyList = document.getElementById("history-list");
     const statEarnings = document.getElementById("stat-earnings");
 
     let currentUser = null;
+    let selectedRole = null;
     let unsubscribeShifts = null;
+
+    // Rate Matrices
+    const rates = {
+      Cashier: [
+        { name: "Day Shift (D)", hours: "7:00 AM – 6:00 PM", weekday: 2000, sat: 3000, code: "D" },
+        { name: "Evening Shift (E)", hours: "6:00 PM – 11:30 PM", weekday: 1800, sat: 2700, code: "E" },
+        { name: "Mega Shift (M)", hours: "6:00 PM – 3:00 AM", weekday: 2700, sat: 4050, code: "M" },
+        { name: "Double (D + E)", hours: "7:00 AM – 11:30 PM", weekday: 3800, sat: 5700, code: "DE" },
+        { name: "Full Day Double (D + M)", hours: "7:00 AM – 3:00 AM", weekday: 4700, sat: 7050, code: "DM" }
+      ],
+      Manager: [
+        { name: "Day Shift (D)", hours: "7:00 AM – 6:00 PM", weekday: 2500, sat: 3750, code: "D" },
+        { name: "Evening Shift (E)", hours: "6:00 PM – 11:30 PM", weekday: 2200, sat: 3300, code: "E" },
+        { name: "Mega Shift (M)", hours: "6:00 PM – 3:00 AM", weekday: 3200, sat: 4800, code: "M" },
+        { name: "Double (D + E)", hours: "7:00 AM – 11:30 PM", weekday: 4500, sat: 6750, code: "DE" },
+        { name: "Full Day Double (D + M)", hours: "7:00 AM – 3:00 AM", weekday: 5500, sat: 8250, code: "DM" }
+      ]
+    };
 
     loginBtn.addEventListener("click", () => signInWithPopup(auth, provider));
     logoutBtn.addEventListener("click", () => signOut(auth));
 
-    onAuthStateChanged(auth, (user) => {
+    // Role Selection UX
+    roleCashier.addEventListener("click", () => selectRoleChoice("Cashier"));
+    roleManager.addEventListener("click", () => selectRoleChoice("Manager"));
+
+    function selectRoleChoice(role) {
+      selectedRole = role;
+      roleCashier.classList.toggle("selected", role === "Cashier");
+      roleManager.classList.toggle("selected", role === "Manager");
+      confirmRoleBtn.style.display = "block";
+    }
+
+    confirmRoleBtn.addEventListener("click", async () => {
+      if (!selectedRole || !currentUser) return;
+      await setDoc(doc(db, "users", currentUser.uid), { role: selectedRole }, { merge: true });
+      showDashboard(selectedRole);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
         currentUser = user;
         userNameSpan.textContent = user.displayName;
@@ -392,64 +418,92 @@
         } else {
           userAvatar.textContent = user.displayName.charAt(0);
         }
-        
+
         authSection.classList.add("hidden");
-        dashboardSection.classList.remove("hidden");
-        document.getElementById("shift-date").valueAsDate = new Date();
-        loadShifts(user.uid);
+
+        // Check if user already has a saved role in Firestore
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        if (userDoc.exists() && userDoc.data().role) {
+          showDashboard(userDoc.data().role);
+        } else {
+          roleSelectionSection.classList.remove("hidden");
+        }
       } else {
         currentUser = null;
         if (unsubscribeShifts) unsubscribeShifts();
         authSection.classList.remove("hidden");
+        roleSelectionSection.classList.add("hidden");
         dashboardSection.classList.add("hidden");
       }
     });
 
-    function calculateHours(start, end) {
-      const [sH, sM] = start.split(":").map(Number);
-      const [eH, eM] = end.split(":").map(Number);
-      let sDate = new Date(0, 0, 0, sH, sM);
-      let eDate = new Date(0, 0, 0, eH, eM);
-      if (eDate < sDate) eDate.setDate(eDate.getDate() + 1);
-      return (eDate - sDate) / (1000 * 60 * 60);
+    function showDashboard(role) {
+      selectedRole = role;
+      userRoleBadge.textContent = role;
+      roleSelectionSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+
+      document.getElementById("shift-date").valueAsDate = new Date();
+
+      // Render Rate Sheet
+      renderRates(role);
+      loadShifts(currentUser.uid);
     }
 
+    function renderRates(role) {
+      rateSheetBody.innerHTML = "";
+      rates[role].forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${r.name}</strong></td>
+          <td>${r.hours}</td>
+          <td>${r.weekday.toLocaleString()} LKR</td>
+          <td style="color: var(--accent-orange); font-weight: 600;">${r.sat.toLocaleString()} LKR</td>
+        `;
+        rateSheetBody.appendChild(tr);
+      });
+    }
+
+    // Submit Shift
     shiftForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
+      if (!currentUser || !selectedRole) return;
 
-      const date = document.getElementById("shift-date").value;
-      const startTime = document.getElementById("start-time").value;
-      const endTime = document.getElementById("end-time").value;
-      const hourlyRate = parseFloat(document.getElementById("hourly-rate").value);
+      const dateStr = document.getElementById("shift-date").value;
+      const shiftCode = document.getElementById("shift-type").value;
+      const shiftDate = new Date(dateStr + "T00:00:00");
+      const isSaturday = shiftDate.getDay() === 6;
 
-      const hoursWorked = calculateHours(startTime, endTime);
-      const totalEarned = hoursWorked * hourlyRate;
+      const roleRates = rates[selectedRole];
+      const match = roleRates.find(r => r.code === shiftCode);
+
+      if (!match) return;
+
+      const earned = isSaturday ? match.sat : match.weekday;
 
       try {
         await addDoc(collection(db, "shifts"), {
           userId: currentUser.uid,
-          date,
-          startTime,
-          endTime,
-          hoursWorked,
-          hourlyRate,
-          totalEarned,
+          role: selectedRole,
+          date: dateStr,
+          shiftCode,
+          shiftName: match.name,
+          isSaturday,
+          earned,
           createdAt: new Date()
         });
-        document.getElementById("start-time").value = "";
-        document.getElementById("end-time").value = "";
       } catch (err) {
         alert("Error saving shift: " + err.message);
       }
     });
 
+    // Load Realtime Shifts
     function loadShifts(uid) {
       const q = query(collection(db, "shifts"), where("userId", "==", uid));
 
       unsubscribeShifts = onSnapshot(q, (snapshot) => {
         historyList.innerHTML = "";
-        let totalEarnedSum = 0;
+        let totalSum = 0;
 
         const docs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         docs.sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -459,28 +513,28 @@
         }
 
         docs.forEach((data) => {
-          totalEarnedSum += data.totalEarned;
+          totalSum += data.earned;
 
           const item = document.createElement("div");
           item.className = "history-card";
           item.innerHTML = `
             <div>
-              <strong style="font-size: 0.9rem;">${data.date}</strong>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">${data.startTime} - ${data.endTime} (${data.hoursWorked.toFixed(2)} hrs)</div>
+              <strong style="font-size: 0.9rem;">${data.shiftName}</strong> ${data.isSaturday ? '<span style="color:var(--accent-orange); font-size:0.75rem;">(Saturday +50%)</span>' : ''}
+              <div style="font-size: 0.75rem; color: var(--text-muted);">${data.date}</div>
             </div>
             <div style="text-align: right;">
-              <div class="badge-earned">+$${data.totalEarned.toFixed(2)}</div>
+              <div style="color: var(--green-status); font-weight: bold;">+${data.earned.toLocaleString()} LKR</div>
               <button data-id="${data.id}" class="delete-btn" style="background:none; border:none; color: var(--red-status); font-size:0.75rem; cursor:pointer;">Delete</button>
             </div>
           `;
           historyList.appendChild(item);
         });
 
-        statEarnings.textContent = `Total: $${totalEarnedSum.toFixed(2)}`;
+        statEarnings.textContent = `Total: ${totalSum.toLocaleString()} LKR`;
 
         document.querySelectorAll(".delete-btn").forEach(btn => {
           btn.addEventListener("click", async (e) => {
-            if (confirm("Delete entry?")) {
+            if (confirm("Delete this shift log?")) {
               await deleteDoc(doc(db, "shifts", e.target.getAttribute("data-id")));
             }
           });
