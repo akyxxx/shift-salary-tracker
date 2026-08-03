@@ -4,23 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ShiftGrid</title>
-  <!-- Google Font: Plus Jakarta Sans (matching the reference modern UI) -->
+  <!-- Google Font: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-dark: #083e38;          /* Deep Teal Background */
-      --bg-light: #f4f8f7;         /* Soft Gray/Green Light Background */
-      --card-bg: #ffffff;          /* Pure White Cards */
-      --primary-teal: #0d5c53;     /* Darker Teal Accent */
-      --accent-orange: #e66737;    /* Warm Orange for Actions/Highlights */
-      --text-dark: #121e1c;       /* Dark Neutral Text */
-      --text-muted: #738a86;      /* Muted Grayish Teal Text */
-      --border-color: #e2ece9;    /* Soft Subtle Borders */
-      --green-status: #10b981;    /* Bright Status Green */
-      --teal-light: #e6f3f1;      /* Light Teal Pill Background */
+      --bg-dark: #0a0f0d;          /* Deep dark olive-black tone matching screenshot */
+      --card-bg: #121915;          /* Slightly lighter card/input surface */
+      --accent-lime: #c6f642;      /* Vibrant lime-yellow button color */
+      --text-white: #ffffff;
+      --text-muted: #8b9a91;
+      --border-color: #233229;
+      --green-status: #10b981;
+      --red-status: #ef4444;
     }
 
     * {
@@ -32,7 +30,7 @@
 
     body {
       background-color: var(--bg-dark);
-      color: var(--text-dark);
+      color: var(--text-white);
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -41,169 +39,314 @@
 
     .app-container {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       position: relative;
     }
 
-    /* ================= AUTH / ROLE SELECTION SCREEN ================= */
-    .dark-screen {
+    /* ================= LOGIN & AUTH SCREEN ================= */
+    .auth-screen {
       background-color: var(--bg-dark);
       min-height: 100vh;
-      padding: 48px 24px 32px;
+      padding: 24px 24px 36px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      color: #ffffff;
     }
 
-    .hero-header {
-      text-align: center;
-      margin-top: 20px;
+    .auth-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
     }
 
-    .hero-icon {
-      width: 72px;
-      height: 72px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 24px;
-      margin: 0 auto 16px;
+    .nav-icon-btn {
+      width: 42px;
+      height: 42px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.2rem;
+      color: white;
+      cursor: pointer;
+      font-size: 1.1rem;
     }
 
-    .hero-header h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 6px;
-    }
-
-    .hero-header p {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    /* Bottom Sheet Container */
-    .bottom-sheet {
-      background: #ffffff;
-      border-radius: 32px 32px 0 0;
-      padding: 32px 24px 36px;
-      color: var(--text-dark);
+    .hero-sphere-container {
       text-align: center;
-      margin: 0 -24px -32px;
-      box-shadow: 0 -10px 40px rgba(0,0,0,0.25);
+      margin: 16px 0 10px;
     }
 
-    .bottom-sheet h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .glowing-sphere {
+      width: 88px;
+      height: 88px;
+      background: radial-gradient(circle at 35% 35%, #d1fd51 0%, #3e6e1e 60%, #10240d 100%);
+      border-radius: 50%;
+      margin: 0 auto;
+      box-shadow: 0 0 30px rgba(198, 246, 66, 0.25);
     }
 
-    .bottom-sheet p.subtitle {
-      color: var(--text-muted);
-      font-size: 0.85rem;
+    .auth-header {
+      text-align: center;
       margin-bottom: 24px;
     }
 
-    /* Dark Mode Role Cards (Matching Reference Left Screen) */
-    .role-options {
+    .auth-header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .auth-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    /* Form Fields matching the screenshot style */
+    .form-group {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 20px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
-    .dark-role-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 20px;
-      padding: 18px 20px;
+    .input-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-wrapper label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .input-field-box {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      padding: 0 16px;
+      transition: border-color 0.2s;
+    }
+
+    .input-field-box:focus-within {
+      border-color: var(--accent-lime);
+    }
+
+    .input-field-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: white;
+      padding: 14px 0;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input-field-box input::placeholder {
+      color: #4a5d52;
+    }
+
+    .input-action-icon {
+      color: var(--text-muted);
       cursor: pointer;
-      text-align: left;
-      transition: all 0.2s;
+      font-size: 0.9rem;
     }
 
-    .dark-role-card:hover, .dark-role-card.selected {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.4);
+    /* Remember me & Forgot Password Row */
+    .form-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      margin-bottom: 24px;
     }
 
-    .dark-role-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.12);
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-container input {
+      accent-color: var(--accent-lime);
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .forgot-link:hover {
+      color: white;
+    }
+
+    /* Lime Button */
+    .btn-lime {
+      width: 100%;
+      background: var(--accent-lime);
+      color: #0b140e;
+      border: none;
+      padding: 15px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-    }
-
-    .dark-role-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .dark-role-card p {
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.6);
-      margin-top: 2px;
-    }
-
-    /* Buttons */
-    .btn-orange {
-      width: 100%;
-      background: var(--accent-orange);
-      color: #ffffff;
-      border: none;
-      padding: 14px;
-      border-radius: 24px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(230, 103, 55, 0.35);
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(198, 246, 66, 0.2);
       transition: opacity 0.2s;
     }
 
-    .btn-orange:hover {
+    .btn-lime:hover {
       opacity: 0.92;
     }
 
-    .btn-google {
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 24px 0;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .divider span {
+      padding: 0 12px;
+    }
+
+    /* Single Google Auth Button (No Apple) */
+    .social-auth-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .btn-social-single {
       width: 100%;
-      background: #ffffff;
-      color: var(--text-dark);
+      background: var(--card-bg);
       border: 1px solid var(--border-color);
+      color: white;
       padding: 13px;
-      border-radius: 20px;
-      font-size: 0.95rem;
+      border-radius: 16px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
+      transition: background 0.2s;
     }
 
-    /* ================= MAIN DASHBOARD SCREEN ================= */
+    .btn-social-single:hover {
+      background: #18241d;
+    }
+
+    /* Bottom footer text */
+    .auth-footer-text {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .auth-footer-text span {
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= ROLE SELECTION SCREEN ================= */
+    .role-screen {
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .role-options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .role-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .role-card.selected {
+      border-color: var(--accent-lime);
+      background: #17241b;
+    }
+
+    .role-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(198, 246, 66, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .role-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .role-card p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ================= DASHBOARD SCREEN ================= */
     #dashboard-section {
-      background-color: var(--bg-light);
+      background-color: var(--bg-dark);
       min-height: 100vh;
       padding: 20px 16px 40px;
     }
 
-    /* App Header / Top Navigation Bar */
     .dash-header {
       display: flex;
       justify-content: space-between;
@@ -212,32 +355,18 @@
     }
 
     .dash-header h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-dark);
+      font-size: 1.15rem;
+      font-weight: 700;
     }
 
-    .icon-pill {
-      width: 40px;
-      height: 40px;
-      background: #ffffff;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      cursor: pointer;
-    }
-
-    /* Profile Banner (Matching Center/Right Reference Header) */
     .profile-card {
-      background: #ffffff;
-      border-radius: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
       padding: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
       margin-bottom: 16px;
     }
 
@@ -247,20 +376,16 @@
       gap: 12px;
     }
 
-    .avatar-wrapper {
-      position: relative;
-    }
-
     .avatar {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: var(--teal-light);
+      background: #1f3325;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      color: var(--primary-teal);
+      color: var(--accent-lime);
       overflow: hidden;
     }
 
@@ -270,19 +395,8 @@
       object-fit: cover;
     }
 
-    .online-badge {
-      width: 10px;
-      height: 10px;
-      background: var(--green-status);
-      border: 2px solid #ffffff;
-      border-radius: 50%;
-      position: absolute;
-      top: 0;
-      right: 0;
-    }
-
     .user-info h3 {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
     }
 
@@ -292,34 +406,31 @@
     }
 
     .clock-pill {
-      background: var(--accent-orange);
-      color: #ffffff;
+      background: rgba(198, 246, 66, 0.15);
+      color: var(--accent-lime);
       padding: 6px 12px;
       border-radius: 12px;
       font-size: 0.75rem;
       font-weight: 700;
     }
 
-    /* Card UI Elements */
     .card {
-      background: #ffffff;
-      border-radius: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
       padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
     }
 
     .card-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--text-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    /* Rate Table */
     .rate-table {
       width: 100%;
       border-collapse: collapse;
@@ -343,7 +454,6 @@
       border-bottom: none;
     }
 
-    /* Form Inputs */
     .input-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -369,19 +479,19 @@
       border-radius: 12px;
       font-size: 0.85rem;
       outline: none;
-      background: #f8faf9;
+      background: #0a0f0d;
+      color: white;
     }
 
-    /* History Items */
     .history-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 12px;
       border: 1px solid var(--border-color);
-      border-radius: 16px;
+      border-radius: 14px;
       margin-bottom: 8px;
-      background: #ffffff;
+      background: #0a0f0d;
     }
 
     .hidden {
@@ -393,76 +503,118 @@
 
   <div class="app-container">
     
-    <!-- AUTH / GOOGLE LOGIN SCREEN -->
-    <div id="auth-section" class="dark-screen">
-      <div class="hero-header">
-        <div class="hero-icon">⏱️</div>
-        <h1>ShiftGrid</h1>
-        <p>Your personal shift & salary log</p>
+    <!-- LOGIN SCREEN -->
+    <div id="auth-section" class="auth-screen">
+      <div>
+        <div class="auth-top-nav">
+          <div class="nav-icon-btn">←</div>
+          <div class="nav-icon-btn">⚙️</div>
+        </div>
+
+        <div class="hero-sphere-container">
+          <div class="glowing-sphere"></div>
+        </div>
+
+        <div class="auth-header">
+          <h1>Welcome Back!</h1>
+          <p>Sign in to access your shift tracker and salary records.</p>
+        </div>
+
+        <div class="form-group">
+          <div class="input-wrapper">
+            <label>Email address*</label>
+            <div class="input-field-box">
+              <input type="email" id="login-email" placeholder="example@gmail.com">
+            </div>
+          </div>
+
+          <div class="input-wrapper">
+            <label>Password*</label>
+            <div class="input-field-box">
+              <input type="password" id="login-password" placeholder="@Sn123hsn#">
+              <span class="input-action-icon">👁️</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-meta-row">
+          <label class="checkbox-container">
+            <input type="checkbox"> Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button id="email-login-btn" class="btn-lime">
+          ✨ Sign in
+        </button>
+
+        <div class="divider">
+          <span>Or continue with</span>
+        </div>
+
+        <div class="social-auth-container">
+          <button id="google-login-btn" class="btn-social-single">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            Google
+          </button>
+        </div>
       </div>
 
-      <div class="bottom-sheet">
-        <h2>Welcome Back</h2>
-        <p class="subtitle">Sign in to track your shifts and calculate pay</p>
-
-        <button id="login-btn" class="btn-google">
-          <svg width="18" height="18" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-          </svg>
-          Continue with Google
-        </button>
+      <div class="auth-footer-text">
+        Don’t have an account? <span>Sign up</span>
       </div>
     </div>
 
     <!-- ROLE SELECTION SCREEN -->
-    <div id="role-selection-section" class="dark-screen hidden">
+    <div id="role-selection-section" class="role-screen hidden">
       <div>
-        <div style="font-size: 1.5rem; margin-bottom: 20px;">⚙️</div>
-        <h1 style="font-size: 1.75rem;">Select Role</h1>
-        <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-top: 4px;">Choose your role to load custom shift rates</p>
+        <div class="auth-top-nav">
+          <div class="nav-icon-btn">⚙️</div>
+        </div>
+        <div style="margin-top: 20px;">
+          <h1>Select Role</h1>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Choose your role to load custom shift rates</p>
 
-        <div class="role-options">
-          <div class="dark-role-card" id="role-cashier">
-            <div class="dark-role-icon">💵</div>
-            <div>
-              <h3>Cashier</h3>
-              <p>Standard Cashier shift & rate matrix</p>
+          <div class="role-options">
+            <div class="role-card" id="role-cashier">
+              <div class="role-icon-box">💵</div>
+              <div>
+                <h3>Cashier</h3>
+                <p>Standard Cashier shift & rate matrix</p>
+              </div>
             </div>
-          </div>
 
-          <div class="dark-role-card" id="role-manager">
-            <div class="dark-role-icon">👔</div>
-            <div>
-              <h3>Manager</h3>
-              <p>Managerial shift & bonus structure</p>
+            <div class="role-card" id="role-manager">
+              <div class="role-icon-box">👔</div>
+              <div>
+                <h3>Manager</h3>
+                <p>Managerial shift & bonus structure</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <button id="confirm-role-btn" class="btn-orange" style="display: none;">Confirm & Continue</button>
+      <button id="confirm-role-btn" class="btn-lime" style="display: none;">Confirm & Continue</button>
     </div>
 
     <!-- MAIN DASHBOARD -->
     <div id="dashboard-section" class="hidden">
       
-      <!-- App Header Bar -->
       <div class="dash-header">
-        <div class="icon-pill">⚙️</div>
+        <div class="nav-icon-btn">⚙️</div>
         <h2>Dashboard</h2>
-        <div class="icon-pill" id="logout-btn">🚪</div>
+        <div class="nav-icon-btn" id="logout-btn">🚪</div>
       </div>
 
-      <!-- Profile Card Header -->
       <div class="profile-card">
         <div class="profile-left">
-          <div class="avatar-wrapper">
-            <div class="avatar" id="user-avatar">?</div>
-            <div class="online-badge"></div>
-          </div>
+          <div class="avatar" id="user-avatar">?</div>
           <div class="user-info">
             <h3 id="user-name">User Name</h3>
             <p id="user-role-badge">Cashier Role</p>
@@ -471,7 +623,6 @@
         <div class="clock-pill">Active</div>
       </div>
 
-      <!-- Rate Matrix Card -->
       <div class="card">
         <div class="card-title">
           <span>📋 Shift & Rate Sheet</span>
@@ -489,7 +640,6 @@
         </table>
       </div>
 
-      <!-- Shift Clock-In Card -->
       <div class="card">
         <div class="card-title">
           <span>⏰ Clock In / Log Shift</span>
@@ -511,15 +661,14 @@
               </select>
             </div>
           </div>
-          <button type="submit" class="btn-orange">Log Shift</button>
+          <button type="submit" class="btn-lime">Log Shift</button>
         </form>
       </div>
 
-      <!-- Shift History Card -->
       <div class="card">
         <div class="card-title">
           <span>Recent Activity</span>
-          <span id="stat-earnings" style="color: var(--accent-orange); font-size: 0.9rem;">0 LKR</span>
+          <span id="stat-earnings" style="color: var(--accent-lime); font-size: 0.9rem;">0 LKR</span>
         </div>
         <div id="history-list"></div>
       </div>
@@ -527,10 +676,10 @@
     </div>
   </div>
 
-  <!-- Firebase Integration Script -->
+  <!-- Firebase Script -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFirestore, collection, addDoc, deleteDoc, doc, query, where, onSnapshot, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -550,8 +699,13 @@
     const authSection = document.getElementById("auth-section");
     const roleSelectionSection = document.getElementById("role-selection-section");
     const dashboardSection = document.getElementById("dashboard-section");
-    const loginBtn = document.getElementById("login-btn");
+    
+    const googleLoginBtn = document.getElementById("google-login-btn");
+    const emailLoginBtn = document.getElementById("email-login-btn");
+    const loginEmailInput = document.getElementById("login-email");
+    const loginPasswordInput = document.getElementById("login-password");
     const logoutBtn = document.getElementById("logout-btn");
+
     const userNameSpan = document.getElementById("user-name");
     const userAvatar = document.getElementById("user-avatar");
     const userRoleBadge = document.getElementById("user-role-badge");
@@ -584,7 +738,22 @@
       ]
     };
 
-    loginBtn.addEventListener("click", () => signInWithPopup(auth, provider));
+    googleLoginBtn.addEventListener("click", () => signInWithPopup(auth, provider));
+    
+    emailLoginBtn.addEventListener("click", async () => {
+      const email = loginEmailInput.value.trim();
+      const password = loginPasswordInput.value.trim();
+      if (!email || !password) {
+        alert("Please enter both email and password.");
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        alert("Login failed: " + err.message);
+      }
+    });
+
     logoutBtn.addEventListener("click", () => signOut(auth));
 
     roleCashier.addEventListener("click", () => selectRoleChoice("Cashier"));
@@ -606,11 +775,11 @@
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         currentUser = user;
-        userNameSpan.textContent = user.displayName;
+        userNameSpan.textContent = user.displayName || user.email.split('@')[0];
         if (user.photoURL) {
-          userAvatar.innerHTML = `<img src="${user.photoURL}" alt="User Avatar">`;
+          userAvatar.innerHTML = `<img src="${user.photoURL}" alt="Avatar">`;
         } else {
-          userAvatar.textContent = user.displayName.charAt(0);
+          userAvatar.textContent = (user.displayName || user.email).charAt(0).toUpperCase();
         }
 
         authSection.classList.add("hidden");
@@ -632,7 +801,7 @@
 
     function showDashboard(role) {
       selectedRole = role;
-      userRoleBadge.textContent = `${role} Department`;
+      userRoleBadge.textContent = `${role} Role`;
       roleSelectionSection.classList.add("hidden");
       dashboardSection.classList.remove("hidden");
 
@@ -649,7 +818,7 @@
           <td><strong>${r.name}</strong></td>
           <td style="color: var(--text-muted);">${r.hours}</td>
           <td>${r.weekday.toLocaleString()} LKR</td>
-          <td style="color: var(--accent-orange); font-weight: 700;">${r.sat.toLocaleString()} LKR</td>
+          <td style="color: var(--accent-lime); font-weight: 700;">${r.sat.toLocaleString()} LKR</td>
         `;
         rateSheetBody.appendChild(tr);
       });
@@ -708,12 +877,12 @@
           item.className = "history-card";
           item.innerHTML = `
             <div>
-              <strong style="font-size: 0.85rem;">${data.shiftName}</strong> ${data.isSaturday ? '<span style="color:var(--accent-orange); font-size:0.7rem;">(Sat Bonus)</span>' : ''}
+              <strong style="font-size: 0.85rem;">${data.shiftName}</strong> ${data.isSaturday ? '<span style="color:var(--accent-lime); font-size:0.7rem;">(Sat Bonus)</span>' : ''}
               <div style="font-size: 0.72rem; color: var(--text-muted);">${data.date}</div>
             </div>
             <div style="text-align: right;">
-              <div style="color: var(--green-status); font-weight: 700; font-size: 0.85rem;">+${data.earned.toLocaleString()} LKR</div>
-              <button data-id="${data.id}" class="delete-btn" style="background:none; border:none; color: #ef4444; font-size:0.7rem; cursor:pointer;">Delete</button>
+              <div style="color: var(--accent-lime); font-weight: 700; font-size: 0.85rem;">+${data.earned.toLocaleString()} LKR</div>
+              <button data-id="${data.id}" class="delete-btn" style="background:none; border:none; color: var(--red-status); font-size:0.7rem; cursor:pointer;">Delete</button>
             </div>
           `;
           historyList.appendChild(item);
