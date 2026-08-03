@@ -3,128 +3,490 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shift & Salary Tracker</title>
+  <title>Shift & HR Management Tracker</title>
   <style>
+    :root {
+      --primary-blue: #0284c7;
+      --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      --accent-orange: #f97316;
+      --accent-gradient: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+      --bg-light: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --green-status: #22c55e;
+      --red-status: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      margin: 40px;
-      background-color: #f4f6f9;
-      color: #333;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      padding: 20px 12px;
+      display: flex;
+      justify-content: center;
     }
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 8px;
-      max-width: 500px;
-      margin: 0 auto;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+    .app-container {
+      width: 100%;
+      max-width: 600px;
     }
-    button {
-      background-color: #4285f4;
+
+    /* Top Header Profile Banner */
+    .profile-banner {
+      background: var(--primary-gradient);
       color: white;
-      border: none;
-      padding: 10px 16px;
-      font-size: 16px;
-      border-radius: 4px;
+      padding: 24px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 15px -3px rgba(2, 132, 199, 0.25);
+    }
+
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid white;
+      background: #e0f2fe;
+      display: flex;
+      align-items: justify;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary-blue);
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-details h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .user-details p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    /* Icon Grid Navigation */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .action-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
       cursor: pointer;
     }
-    button:hover {
-      background-color: #357ae8;
+
+    .icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: white;
     }
+
+    .action-item label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Main Card Form */
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Tab Switcher for Clock In/Out */
+    .tab-group {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-blue);
+      color: white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* Input Fields */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-field label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input-field input, .input-field select {
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    /* Action Buttons */
+    .btn-clock {
+      width: 100%;
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-logout {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Shift History Table */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+    }
+
+    .badge-earned {
+      color: var(--green-status);
+      font-weight: 700;
+    }
+
     .hidden {
-      display: none;
+      display: none !important;
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <h2>Shift & Salary Tracker</h2>
+  <div class="app-container">
     
     <!-- Auth Section -->
-    <div id="auth-section">
-      <p>Please sign in to manage your shifts.</p>
-      <button id="login-btn">🔑 Sign in with Google</button>
+    <div id="auth-section" class="card" style="text-align: center; margin-top: 60px;">
+      <h2 style="margin-bottom: 8px;">Shift & Salary Portal</h2>
+      <p style="color: var(--text-muted); margin-bottom: 20px;">Sign in to log hours and manage team presence.</p>
+      <button id="login-btn" class="btn-clock" style="background: var(--primary-gradient);">🔑 Sign in with Google</button>
     </div>
 
-    <!-- User Dashboard Section -->
+    <!-- Main Dashboard Section -->
     <div id="dashboard-section" class="hidden">
-      <h3>Welcome, <span id="user-name"></span>!</h3>
-      <p>Email: <span id="user-email"></span></p>
-      <button id="logout-btn">Log Out</button>
+      
+      <!-- Top Profile Banner -->
+      <div class="profile-banner">
+        <div class="profile-info">
+          <div class="avatar" id="user-avatar">?</div>
+          <div class="user-details">
+            <h2 id="user-name">User Name</h2>
+            <p id="user-email">user@email.com</p>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-logout">Log Out</button>
+      </div>
+
+      <!-- Quick Action Icons -->
+      <div class="quick-actions">
+        <div class="action-item">
+          <div class="icon-circle" style="background: #ef4444;">📥</div>
+          <label>Inbox</label>
+        </div>
+        <div class="action-item">
+          <div class="icon-circle" style="background: #f59e0b;">📅</div>
+          <label>Leave</label>
+        </div>
+        <div class="action-item">
+          <div class="icon-circle" style="background: #0284c7;">⏰</div>
+          <label>Time Clock</label>
+        </div>
+        <div class="action-item">
+          <div class="icon-circle" style="background: #f97316;">👥</div>
+          <label>People</label>
+        </div>
+      </div>
+
+      <!-- Shift Logger Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>⏰ Shift Time Clock</span>
+        </div>
+
+        <div class="tab-group">
+          <button class="tab-btn active">IN</button>
+          <button class="tab-btn">OUT</button>
+          <button class="tab-btn">OTHER</button>
+        </div>
+
+        <form id="shift-form">
+          <div class="input-grid">
+            <div class="input-field">
+              <label>Date</label>
+              <input type="date" id="shift-date" required>
+            </div>
+            <div class="input-field">
+              <label>Hourly Rate ($)</label>
+              <input type="number" id="hourly-rate" step="0.01" placeholder="15.00" required>
+            </div>
+            <div class="input-field">
+              <label>Start Time</label>
+              <input type="time" id="start-time" required>
+            </div>
+            <div class="input-field">
+              <label>End Time</label>
+              <input type="time" id="end-time" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-clock">⏰ CLOCK IN / LOG SHIFT</button>
+        </form>
+      </div>
+
+      <!-- Recent Logged Shifts -->
+      <div class="card">
+        <div class="card-title">
+          <span>Recent Activity</span>
+          <span id="stat-earnings" style="color: var(--green-status); font-size: 1rem;">$0.00</span>
+        </div>
+        <div id="history-list" class="history-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
     </div>
   </div>
 
-  <!-- Firebase Modular SDKs via CDN -->
+  <!-- Firebase Modular SDKs -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
-    import { 
-      getAuth, 
-      GoogleAuthProvider, 
-      signInWithPopup, 
-      signOut, 
-      onAuthStateChanged 
-    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    // Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyA93AnibNs8iaNwYuy1tJglGXXqeY6p2oo",
       authDomain: "shift-salary-tracker.firebaseapp.com",
       projectId: "shift-salary-tracker",
       storageBucket: "shift-salary-tracker.firebasestorage.app",
       messagingSenderId: "719444723616",
-      appId: "1:719444723616:web:56b421b3d8d49f6b8946c5",
-      measurementId: "G-V8V657F1S0"
+      appId: "1:719444723616:web:56b421b3d8d49f6b8946c5"
     };
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    // DOM Elements
     const authSection = document.getElementById("auth-section");
     const dashboardSection = document.getElementById("dashboard-section");
     const loginBtn = document.getElementById("login-btn");
     const logoutBtn = document.getElementById("logout-btn");
     const userNameSpan = document.getElementById("user-name");
     const userEmailSpan = document.getElementById("user-email");
+    const userAvatar = document.getElementById("user-avatar");
+    const shiftForm = document.getElementById("shift-form");
+    const historyList = document.getElementById("history-list");
+    const statEarnings = document.getElementById("stat-earnings");
 
-    // Login Event
-    loginBtn.addEventListener("click", () => {
-      signInWithPopup(auth, provider)
-        .then((result) => {
-          console.log("Logged in successfully:", result.user);
-        })
-        .catch((error) => {
-          alert("Login failed: " + error.message);
-          console.error(error);
-        });
-    });
+    let currentUser = null;
+    let unsubscribeShifts = null;
 
-    // Logout Event
-    logoutBtn.addEventListener("click", () => {
-      signOut(auth).then(() => {
-        console.log("Logged out");
-      });
-    });
+    loginBtn.addEventListener("click", () => signInWithPopup(auth, provider));
+    logoutBtn.addEventListener("click", () => signOut(auth));
 
-    // Auth State Observer
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        currentUser = user;
         userNameSpan.textContent = user.displayName;
         userEmailSpan.textContent = user.email;
+        if (user.photoURL) {
+          userAvatar.innerHTML = `<img src="${user.photoURL}" alt="User Avatar">`;
+        } else {
+          userAvatar.textContent = user.displayName.charAt(0);
+        }
+        
         authSection.classList.add("hidden");
         dashboardSection.classList.remove("hidden");
+        document.getElementById("shift-date").valueAsDate = new Date();
+        loadShifts(user.uid);
       } else {
+        currentUser = null;
+        if (unsubscribeShifts) unsubscribeShifts();
         authSection.classList.remove("hidden");
         dashboardSection.classList.add("hidden");
       }
     });
+
+    function calculateHours(start, end) {
+      const [sH, sM] = start.split(":").map(Number);
+      const [eH, eM] = end.split(":").map(Number);
+      let sDate = new Date(0, 0, 0, sH, sM);
+      let eDate = new Date(0, 0, 0, eH, eM);
+      if (eDate < sDate) eDate.setDate(eDate.getDate() + 1);
+      return (eDate - sDate) / (1000 * 60 * 60);
+    }
+
+    shiftForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const date = document.getElementById("shift-date").value;
+      const startTime = document.getElementById("start-time").value;
+      const endTime = document.getElementById("end-time").value;
+      const hourlyRate = parseFloat(document.getElementById("hourly-rate").value);
+
+      const hoursWorked = calculateHours(startTime, endTime);
+      const totalEarned = hoursWorked * hourlyRate;
+
+      try {
+        await addDoc(collection(db, "shifts"), {
+          userId: currentUser.uid,
+          date,
+          startTime,
+          endTime,
+          hoursWorked,
+          hourlyRate,
+          totalEarned,
+          createdAt: new Date()
+        });
+        document.getElementById("start-time").value = "";
+        document.getElementById("end-time").value = "";
+      } catch (err) {
+        alert("Error saving shift: " + err.message);
+      }
+    });
+
+    function loadShifts(uid) {
+      const q = query(collection(db, "shifts"), where("userId", "==", uid));
+
+      unsubscribeShifts = onSnapshot(q, (snapshot) => {
+        historyList.innerHTML = "";
+        let totalEarnedSum = 0;
+
+        const docs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        docs.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        if (docs.length === 0) {
+          historyList.innerHTML = `<p style="text-align:center; color: var(--text-muted); padding: 12px;">No shift history found.</p>`;
+        }
+
+        docs.forEach((data) => {
+          totalEarnedSum += data.totalEarned;
+
+          const item = document.createElement("div");
+          item.className = "history-card";
+          item.innerHTML = `
+            <div>
+              <strong style="font-size: 0.9rem;">${data.date}</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">${data.startTime} - ${data.endTime} (${data.hoursWorked.toFixed(2)} hrs)</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="badge-earned">+$${data.totalEarned.toFixed(2)}</div>
+              <button data-id="${data.id}" class="delete-btn" style="background:none; border:none; color: var(--red-status); font-size:0.75rem; cursor:pointer;">Delete</button>
+            </div>
+          `;
+          historyList.appendChild(item);
+        });
+
+        statEarnings.textContent = `Total: $${totalEarnedSum.toFixed(2)}`;
+
+        document.querySelectorAll(".delete-btn").forEach(btn => {
+          btn.addEventListener("click", async (e) => {
+            if (confirm("Delete entry?")) {
+              await deleteDoc(doc(db, "shifts", e.target.getAttribute("data-id")));
+            }
+          });
+        });
+      });
+    }
   </script>
 </body>
 </html>
